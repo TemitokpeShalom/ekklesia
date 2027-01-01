@@ -26,8 +26,6 @@ const form = useForm({
     start_time: '',
     speaker: '',
     key_verses: '',
-    attendance_adults: '',
-    attendance_children: '',
     notes: '',
 })
 
@@ -102,19 +100,6 @@ function submit() {
                     </div>
                 </section>
 
-                <section class="border-t border-graphite/10 pt-6">
-                    <h2 class="text-2xl font-bold text-azure uppercase tracking-widest mb-4">Assistance</h2>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="mb-1 block text-sm font-medium text-graphite/87">Effectif adultes</label>
-                            <input v-model="form.attendance_adults" type="number" min="0" class="w-full bg-graphite/5 border border-graphite/15 text-graphite rounded-xl px-3.5 py-2.5 text-sm transition focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold/60" />
-                        </div>
-                        <div>
-                            <label class="mb-1 block text-sm font-medium text-graphite/87">Effectif enfants</label>
-                            <input v-model="form.attendance_children" type="number" min="0" class="w-full bg-graphite/5 border border-graphite/15 text-graphite rounded-xl px-3.5 py-2.5 text-sm transition focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold/60" />
-                        </div>
-                    </div>
-                </section>
 
                 <section class="border-t border-graphite/10 pt-6">
                     <h2 class="text-2xl font-bold text-azure uppercase tracking-widest mb-4">Étude et remarques</h2>
@@ -125,7 +110,7 @@ function submit() {
                             <p class="mt-1 text-xs text-graphite/58">Sépare plusieurs références par une virgule.</p>
                         </div>
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-graphite/87">Notes (résumé du message)</label>
+                            <label class="mb-1 block text-sm font-medium text-graphite/87">Développement du message (résumé)</label>
                             <textarea v-model="form.notes" rows="3" class="w-full bg-graphite/5 border border-graphite/15 text-graphite placeholder-graphite/55 rounded-xl px-3.5 py-2.5 text-sm transition focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold/60"></textarea>
                         </div>
                     </div>

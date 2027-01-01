@@ -1,3 +1,4 @@
+@import './rapports.css';
 /* Polices hebergees sur la plateforme elle-meme (2026-11-01) : avant, elles
    etaient chargees depuis Google Fonts, donc absentes sans reseau et plus
    lentes a l'ouverture. Memes polices (Fraunces et Source Sans 3), fichiers

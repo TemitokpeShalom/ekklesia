@@ -1,8 +1,8 @@
 <script setup>
 import { useForm, router } from '@inertiajs/vue3'
 import { computed } from 'vue'
+import DocumentHeader from '@/Components/DocumentHeader.vue'
 import AppLayout from '@/Layouts/AppLayout.vue'
-import MinistryLetterhead from '@/Components/MinistryLetterhead.vue'
 import LineChart from '@/Components/LineChart.vue'
 
 /**
@@ -27,6 +27,7 @@ const props = defineProps({
     orgUnit: Object,
     month: String,
     ministry: Object,
+    header: Object,
     ancestry: Array,
     pastorName: String,
     report: Object,
@@ -97,7 +98,7 @@ function submit() {
 </script>
 
 <template>
-    <AppLayout :org-unit="orgUnit" :back-href="`/org-units/${orgUnit.id}`">
+    <AppLayout :org-unit="orgUnit" :back-href="`/org-units/${orgUnit.id}/rapports`" back-label="Rapports">
         <template #title>
             <div class="animate-[fadeInUp_0.5s_ease-out_both]">
                 <p class="text-xs uppercase tracking-widest text-sanctuary/80 font-semibold flex items-center gap-2">
@@ -109,17 +110,10 @@ function submit() {
         </template>
 
         <div class="max-w-3xl mx-auto space-y-8">
-            <MinistryLetterhead :ministry="ministry" />
-
-            <!--
-                Bloc "position" (retour du ministere, 2026-09-12 : meme
-                demande que pour le rapport financier).
-            -->
-            <div v-if="ancestry?.length || pastorName" class="text-center -mt-2 animate-[fadeInUp_0.52s_ease-out_both]">
-                <p v-if="ancestry?.length" class="text-xs text-graphite/62">
-                    <span v-for="(a, i) in ancestry" :key="i">{{ a.name }}<span class="text-graphite/40"> ({{ a.label }})</span><span v-if="i < ancestry.length - 1"> › </span></span>
-                </p>
-                <p v-if="pastorName" class="text-xs text-graphite/62 mt-0.5">Pasteur : {{ pastorName }}</p>
+            <div class="doc-rapports">
+                <div class="rp-feuille" style="margin-bottom:0">
+                    <DocumentHeader :header="header" titre="Fiche de rapport d'activité mensuel / Église locale" :periode="monthLabel(month)" libelle-periode="MOIS DE" />
+                </div>
             </div>
 
             <div class="flex items-center justify-between gap-4 animate-[fadeInUp_0.5s_ease-out_both] print:hidden">

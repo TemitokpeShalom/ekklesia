@@ -93,7 +93,7 @@ class FinanceReportController extends Controller
             ['ministry_id' => $orgUnit->ministry_id, 'validated_at' => now(), 'validated_by' => $request->user()->id]
         );
 
-        return redirect()->route('finances.rapport', ['orgUnit' => $orgUnit->id, 'mois' => $month])
+        return redirect()->route($request->input('from') === 'rapports' ? 'rapports.financier' : 'finances.rapport', ['orgUnit' => $orgUnit->id, 'mois' => $month])
             ->with('success', 'Rapport financier validé et archivé.');
     }
 
@@ -108,7 +108,7 @@ class FinanceReportController extends Controller
 
         FinancialReportValidation::where('org_unit_id', $orgUnit->id)->where('period', $month.'-01')->delete();
 
-        return redirect()->route('finances.rapport', ['orgUnit' => $orgUnit->id, 'mois' => $month])
+        return redirect()->route($request->input('from') === 'rapports' ? 'rapports.financier' : 'finances.rapport', ['orgUnit' => $orgUnit->id, 'mois' => $month])
             ->with('success', 'Rapport financier déverrouillé.');
     }
 }

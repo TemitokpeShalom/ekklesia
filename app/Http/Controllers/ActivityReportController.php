@@ -20,10 +20,16 @@ class ActivityReportController extends Controller
 
         $report = $orgUnit->activityReports()->where('period', $period)->first();
 
-        $cultes = $orgUnit->cultes()
-            ->whereBetween('service_date', [$period, $end])
-            ->orderBy('service_date')
-            ->get(['id', 'title', 'service_date', 'attendance_adults', 'attendance_children']);
+        // Presences : effectifs saisis a part (module Effectifs) + anciens
+        // cultes qui portaient encore leurs chiffres.
+        $cultes = \App\Support\Presences::between($orgUnit, $period, $end)->map(fn ($p) => [
+            'id' => $p['date'].$p['label'],
+            'title' => $p['label'],
+            'service_date' => $p['date'],
+            'speaker' => $p['speaker'],
+            'attendance_adults' => $p['adults'],
+            'attendance_children' => $p['children'],
+        ]);
 
         // Retire le 2026-09-11 (retour du ministere) : un total d'effectifs
         // obtenu en additionnant "attendance_adults"/"attendance_children"
@@ -38,6 +44,7 @@ class ActivityReportController extends Controller
             // Ministry::letterhead()) - ce rapport est un document, il porte
             // desormais l'identite du ministere comme un en-tete de courrier.
             'ministry' => $orgUnit->ministry->letterhead(),
+            'header' => $orgUnit->documentHeader(),
             // Bloc "position" (retour du ministere, 2026-09-12 : meme
             // demande que pour le rapport financier - voir
             // FinanceReportController::show()).

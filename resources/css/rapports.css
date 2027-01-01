@@ -1,0 +1,147 @@
+/*
+ * Canevas des rapports du ministere, repris tels quels de Mon Eglise
+ * (en-tete officiel, fiche de rapport mensuel, rapport financier en 3
+ * pages, journal de caisse, fiches de depense). Tout est place sous
+ * .doc-rapports pour ne rien changer au reste de la plateforme.
+ */
+.doc-rapports {
+    --sanctuaire: #6e1f35; --marine: #003080; --encre: #241a16; --gris: #6b625c;
+    --ligne: #e8e0d4; --vert: #2f6b4f; --rouge: #b42318;
+    --ombre: 0 1px 2px rgba(36,26,22,.06), 0 2px 8px rgba(36,26,22,.05);
+    page: rapport;
+}
+.doc-rapports .rp-feuille { background: #fff; max-width: 820px; margin: 0 auto 16px; padding: 40px 48px; border: 1px solid var(--ligne); box-shadow: var(--ombre); font-size: 15px; color: var(--encre); }
+.doc-rapports .rp-feuille h1, .doc-rapports .rp-feuille h2, .doc-rapports .rp-feuille h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; margin: 0; color: var(--sanctuaire); }
+.doc-rapports .rp-feuille h2 { font-size: 1.2rem; }
+.doc-rapports .rp-feuille table.tableau { width: 100%; border-collapse: collapse; }
+.doc-rapports .rp-feuille table.tableau th, .doc-rapports .rp-feuille table.tableau td { border-bottom: 1px solid #eee5d8; padding: 6px 8px; text-align: left; }
+.doc-rapports .rp-feuille table.tableau .nb { text-align: right; }
+.doc-rapports .rp-feuille .signatures { display: flex; justify-content: space-between; margin-top: 60px; }
+.doc-rapports .rp-feuille .signatures div { text-align: center; width: 40%; border-top: 1px solid var(--encre); padding-top: 6px; font-size: .9rem; }
+.doc-rapports .grille { display: grid; gap: 12px; } .doc-rapports .g4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 640px) { .doc-rapports .g4 { grid-template-columns: repeat(2, 1fr); } .doc-rapports .rp-feuille { padding: 20px 14px; overflow-x: auto; } }
+.doc-rapports .stat { border: 1px solid var(--ligne); border-radius: 10px; padding: 10px 12px; text-align: center; }
+.doc-rapports .stat .lib { font-size: .75rem; color: var(--gris); text-transform: uppercase; letter-spacing: .05em; }
+.doc-rapports .stat .val { font-family: 'Fraunces', Georgia, serif; font-size: 1.6rem; color: var(--sanctuaire); }
+.doc-rapports .stat .sous { font-size: .78rem; color: var(--gris); }
+.doc-rapports .muet { color: var(--gris); }
+.doc-rapports .seulement-impression { display: none; }
+.doc-rapports .fiche-ministere { font-size: 14px; }
+.doc-rapports .fm-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: center; }
+.doc-rapports .fm-logo { width: 64px; height: 64px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+.doc-rapports .fm-logo img { max-width: 64px; max-height: 64px; object-fit: contain; }
+.doc-rapports .fm-compte { color: var(--gris); font-size: .82rem; }
+.doc-rapports .fm-ministere { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.45rem; color: var(--sanctuaire); text-transform: uppercase; letter-spacing: .02em; }
+.doc-rapports .fm-coord { font-size: .85rem; font-weight: 600; white-space: pre-wrap; }
+.doc-rapports .fm-titre { text-align: center; text-transform: uppercase; font-size: 1.3rem; margin: 18px 0 14px; letter-spacing: .03em; }
+.doc-rapports .fm-infos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin-bottom: 12px; font-size: .9rem; }
+.doc-rapports .fm-infos b { color: var(--marine); font-weight: 600; }
+/* Ligne « MOIS DE » : seule, centrée sur toute la largeur. */
+.doc-rapports .fm-infos .fm-periode { grid-column: 1 / -1; text-align: center; margin-top: 4px; }
+.doc-rapports .fm-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.doc-rapports .fm-table th,.doc-rapports .fm-table td { border: 1px solid #333; padding: 5px 6px; }
+.doc-rapports .fm-table th { font-weight: 600; text-align: center; background: #f6f2ea; }
+.doc-rapports .fm-table .fm-mois { text-align: left; }
+.doc-rapports .fm-table .fm-mois b { color: var(--marine); text-transform: capitalize; }
+.doc-rapports .fm-table .fm-semaine td { text-align: center; font-weight: 600; background: #fbf8f3; }
+.doc-rapports .fm-table td.c,.doc-rapports .c { text-align: center; }
+.doc-rapports .fm-table td.nb { text-align: right; font-variant-numeric: tabular-nums; }
+.doc-rapports .fm-table td.fm-gauche { font-style: italic; }
+.doc-rapports .fm-table tfoot td { font-weight: 700; }
+.doc-rapports .fm-note { font-size: .78rem; color: var(--gris); margin-top: 4px; }
+.doc-rapports .fm-rubrique { text-align: center; text-decoration: underline; text-transform: uppercase; font-family: 'Source Sans 3', sans-serif; font-weight: 700; font-size: .95rem; color: var(--encre); margin: 22px 0 8px; }
+.doc-rapports .fm-texte { color: var(--marine); white-space: pre-line; }
+.doc-rapports .fm-page2 textarea { margin-bottom: 8px; }
+@media (max-width: 560px) { .fm-infos { grid-template-columns: 1fr; } .fm-ministere { font-size: 1.05rem; } }
+/* ---- Rapport financier mensuel, modèle du ministère (06/12/2026) ---- */
+.doc-rapports .rf-page { margin-bottom: 14px; }
+.doc-rapports .rf-titre { font-size: .9rem; text-align: center; margin: 12px 0 6px; letter-spacing: .02em; }
+.doc-rapports table.rf { width: 100%; border-collapse: collapse; font-size: .82rem; margin-bottom: 8px; }
+.doc-rapports table.rf th,.doc-rapports table.rf td { border: 1px solid #333; padding: 3px 6px; vertical-align: middle; }
+.doc-rapports table.rf th { background: #dfe8f6; text-align: center; font-size: .78rem; }
+.doc-rapports table.rf td.nb { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc-rapports table.rf td.cd { text-align: right; font-style: italic; }
+.doc-rapports table.rf td.ob { font-size: .72rem; }
+.doc-rapports table.rf .rf-bandeau td { background: #bcd0ec; color: #002266; text-align: center; font-weight: 700; }
+.doc-rapports table.rf .rf-groupe td { font-weight: 700; background: #f1f5fb; }
+.doc-rapports table.rf .rf-groupe td:first-child { text-align: right; font-style: italic; }
+.doc-rapports table.rf .rf-total td { background: #2f5597; color: #fff; font-weight: 700; }
+.doc-rapports table.rf .rf-grand td { background: #6e1f35; font-size: .9rem; }
+.doc-rapports table.rf.rf-solde td { padding: 12px 10px; font-weight: 700; }
+.doc-rapports table.rf.rf-solde td.nb { width: 22%; font-size: 1rem; }
+.doc-rapports .rf-note { font-size: .72rem; font-weight: 700; margin: 2px 0 0; }
+.doc-rapports .rf-champ { width: 100%; border: 0; background: transparent; font: inherit; padding: 2px 0; min-height: 0; }
+.doc-rapports .rf-champ.nb { text-align: right; }
+.doc-rapports .rf-fait { margin: 18px 0 8px; text-align: right; }
+.doc-rapports .rf-signataires { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; min-height: 130px; font-weight: 700; }
+.doc-rapports .rf-signataires > div { flex: 1; text-align: center; }
+.doc-rapports .rf-nom { font-weight: 400; margin-top: 70px; }
+.doc-rapports .imprimer-seul { display: none; }
+@media print {
+  .doc-rapports .rf-page { break-after: page; box-shadow: none; border: 0; margin: 0; }
+  /* Mise en page resserrée : « Décaissements » doit tenir sur la première page, comme le modèle papier. */
+  .doc-rapports table.rf { font-size: .66rem; margin-bottom: 4px; }
+  .doc-rapports table.rf th,.doc-rapports table.rf td { padding: 1px 5px; line-height: 1.18; }
+  .doc-rapports table.rf td.ob { font-size: .6rem; }
+  .doc-rapports table.rf.rf-solde td { padding: 9px 10px; }
+  .doc-rapports .rf-titre { margin: 6px 0 3px; font-size: .78rem; }
+  .doc-rapports .rf-page .fm-ministere { font-size: 1.05rem; }
+  .doc-rapports .rf-page .fm-logo { width: 46px; height: 46px; }
+  .doc-rapports .rf-page .fm-logo img { max-width: 46px; max-height: 46px; }
+  .doc-rapports .rf-page .fm-titre { margin: 6px 0 4px; font-size: 1rem; }
+  .doc-rapports .rf-page .fm-infos { font-size: .72rem; gap: 1px 20px; margin-bottom: 4px; }
+  .doc-rapports .rf-page .fm-coord { font-size: .7rem; }
+  /* Pages 2 et 3 : plus d'espace, on agrandit. */
+  .doc-rapports .rf-page + .rf-page table.rf { font-size: .82rem; }
+  .doc-rapports .rf-page + .rf-page table.rf th,.doc-rapports .rf-page + .rf-page table.rf td { padding: 4px 7px; }
+  .doc-rapports .rf-page + .rf-page .rf-titre { font-size: .95rem; margin: 12px 0 6px; }
+  .doc-rapports .rf-page + .rf-page .fm-ministere { font-size: 1.3rem; }
+  .doc-rapports .rf-page + .rf-page table.rf.rf-solde td { padding: 14px 12px; }
+  .doc-rapports .rf-derniere { break-after: auto; }
+  .doc-rapports table.rf th,.doc-rapports table.rf td,.doc-rapports table.rf .rf-bandeau td,.doc-rapports table.rf .rf-groupe td,.doc-rapports table.rf .rf-total td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .doc-rapports table.rf tr { break-inside: avoid; }
+  .doc-rapports .imprimer-seul { display: block; }
+  .doc-rapports .rf-champ { border: 0; }
+}
+
+/* ---- Journal de caisse et fiches de dépense (06/12/2026) ---- */
+.doc-rapports .jc-lieu { font-size: .85rem; margin: 8px 0 4px; }
+.doc-rapports table.rf.jc td { height: 22px; }
+.doc-rapports table.rf.jc td.c { text-align: center; }
+.doc-rapports table.rf.jc td.cd { font-size: .72rem; font-style: normal; text-align: center; }
+.doc-rapports .fd-liste { display: grid; gap: 14px; }
+.doc-rapports .fd { min-height: 0; }
+.doc-rapports .fd-date { text-align: right; margin: 0 0 4px; font-size: .88rem; }
+.doc-rapports .fd-champs { font-size: .85rem; line-height: 1.9; margin-bottom: 6px; }
+.doc-rapports .fd-trait { display: inline-block; border-bottom: 1px dotted #555; width: 210px; height: .9em; }
+.doc-rapports .fd-trait.court { width: 110px; }
+.doc-rapports .fd-lettres { font-size: .85rem; margin: 8px 0; }
+.doc-rapports .fd-sign { display: flex; justify-content: space-between; margin-top: 6px; font-weight: 700; min-height: 55px; }
+.doc-rapports table.rf td.c { text-align: center; }
+@media print {
+  .doc-rapports .fd { height: 136mm; break-inside: avoid; overflow: hidden; padding: 6mm 13mm !important; box-sizing: border-box; }
+  .doc-rapports .fd:nth-child(2n) { break-after: page; }
+  .doc-rapports .fd table.rf { font-size: .74rem; }
+  .doc-rapports .fd table.rf td,.doc-rapports .fd table.rf th { padding: 3px 6px; }
+  .doc-rapports .fd .fm-ministere { font-size: 1.05rem; }
+  .doc-rapports .fd .fm-logo { width: 42px; height: 42px; }
+  .doc-rapports .fd .fm-logo img { max-width: 42px; max-height: 42px; }
+  .doc-rapports table.rf.jc { font-size: .78rem; }
+  .doc-rapports table.rf.jc td { padding: 2px 6px; height: 17px; }
+}
+
+/* ---- Écran d'accueil en icônes (07/12/2026) ---- */
+.doc-rapports .tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; margin-top: 14px; max-width: 760px; }
+
+@page rapport { size: A4; margin: 0; }
+@media print {
+    .doc-rapports .rp-feuille { border: 0 !important; box-shadow: none !important; max-width: none !important; margin: 0 !important; padding: 12mm 13mm !important; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .doc-rapports .rp-feuille h2, .doc-rapports .rp-feuille h3 { break-after: avoid; }
+    .doc-rapports .rp-feuille tr { break-inside: avoid; }
+    .doc-rapports .seulement-impression { display: block; }
+    .doc-rapports .pas-imprimer { display: none !important; }
+    .doc-rapports * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .doc-rapports .rf-champ { background: transparent !important; border: 0 !important; }
+}
+.doc-rapports .rf-champ { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 2px 0 !important; }
+.doc-rapports .rf-champ:focus { background: #fffbe9 !important; }

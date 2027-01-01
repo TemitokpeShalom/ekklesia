@@ -9,7 +9,10 @@ use App\Http\Controllers\AssetsController;
 use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\AttachmentCodeController;
 use App\Http\Controllers\BibliothequeController;
+use App\Http\Controllers\ChurchInfoController;
 use App\Http\Controllers\CultesController;
+use App\Http\Controllers\EffectifsController;
+use App\Http\Controllers\RapportsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiscipleshipController;
 use App\Http\Controllers\DocumentGeneratorController;
@@ -216,6 +219,25 @@ Route::middleware(['auth', 'tenant.context'])->group(function () {
     // seraient captures ici en tant que {template} et ne matcheraient
     // jamais les routes specifiques ci-dessus.
     Route::get('/org-units/{orgUnit}/documents/{template}', [DocumentGeneratorController::class, 'show'])->name('documents.show');
+
+    // Effectifs (presences) : module separe des Cultes, comme dans Mon Eglise.
+    Route::get('/org-units/{orgUnit}/effectifs', [EffectifsController::class, 'index'])->name('effectifs.index');
+    Route::post('/org-units/{orgUnit}/effectifs', [EffectifsController::class, 'store'])->name('effectifs.store');
+    Route::put('/org-units/{orgUnit}/effectifs/{effectif}', [EffectifsController::class, 'update'])->name('effectifs.update');
+    Route::delete('/org-units/{orgUnit}/effectifs/{effectif}', [EffectifsController::class, 'destroy'])->name('effectifs.destroy');
+
+    // Module Rapports : tous les rapports du mois au meme endroit.
+    Route::get('/org-units/{orgUnit}/rapports', [RapportsController::class, 'index'])->name('rapports.index');
+    Route::get('/org-units/{orgUnit}/rapports/fiche-mensuelle', [RapportsController::class, 'fiche'])->name('rapports.fiche');
+    Route::post('/org-units/{orgUnit}/rapports/fiche-mensuelle', [RapportsController::class, 'saveFiche'])->name('rapports.fiche.save');
+    Route::get('/org-units/{orgUnit}/rapports/financier', [RapportsController::class, 'financier'])->name('rapports.financier');
+    Route::post('/org-units/{orgUnit}/rapports/financier/engagements', [RapportsController::class, 'saveCommitments'])->name('rapports.financier.engagements');
+    Route::get('/org-units/{orgUnit}/rapports/journal-caisse', [RapportsController::class, 'journal'])->name('rapports.journal');
+    Route::get('/org-units/{orgUnit}/rapports/fiches-depense', [RapportsController::class, 'fichesDepense'])->name('rapports.fiches-depense');
+
+    // Informations de l'eglise (en-tete de tous les rapports).
+    Route::get('/org-units/{orgUnit}/informations-eglise', [ChurchInfoController::class, 'edit'])->name('church-info.edit');
+    Route::put('/org-units/{orgUnit}/informations-eglise', [ChurchInfoController::class, 'update'])->name('church-info.update');
 
     Route::get('/org-units/{orgUnit}/cultes', [CultesController::class, 'index'])->name('cultes.index');
     Route::get('/org-units/{orgUnit}/cultes/nouveau', [CultesController::class, 'create'])->name('cultes.create');

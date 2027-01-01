@@ -45,6 +45,10 @@ return [
                 'don' => [
                     ['code' => '70411', 'label' => 'Dons'],
                     ['code' => '70412', 'label' => 'Legs'],
+                    ['code' => '70111', 'label' => 'Cotisations'],
+                    ['code' => '70611', 'label' => 'Recettes issues des manifestations'],
+                    ['code' => '70700', 'label' => 'Autres revenus'],
+                    ['code' => '71111', 'label' => 'Subventions'],
                 ],
             ],
 
@@ -75,6 +79,10 @@ return [
                 ['code' => '66311', 'label' => 'Charges de personnel - indemnités/primes'],
                 ['code' => '66411', 'label' => 'Charges de personnel - charges sociales'],
                 ['code' => '671', 'label' => 'Frais financiers'],
+                // Investissements (canevas du rapport financier du ministere).
+                ['code' => '23', 'label' => 'Investissement - dépenses de construction'],
+                ['code' => '24', 'label' => 'Investissement - mobiliers, matériels et équipements'],
+                ['code' => '21', 'label' => 'Investissement - autres investissements'],
             ],
         ],
     ],

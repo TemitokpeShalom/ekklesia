@@ -155,10 +155,13 @@ class RapportsArchiveController extends Controller
         abort_unless($report, 404, "Aucun rapport d'activités validé pour ce mois.");
 
         $end = date('Y-m-t', strtotime($period.'-01'));
-        $cultes = $orgUnit->cultes()
-            ->whereBetween('service_date', [$period.'-01', $end])
-            ->orderBy('service_date')
-            ->get(['id', 'title', 'service_date', 'attendance_adults', 'attendance_children']);
+        $cultes = \App\Support\Presences::between($orgUnit, $period.'-01', $end)->map(fn ($p) => [
+            'id' => $p['date'].$p['label'],
+            'title' => $p['label'],
+            'service_date' => $p['date'],
+            'attendance_adults' => $p['adults'],
+            'attendance_children' => $p['children'],
+        ]);
 
         return Inertia::render('Documents/RapportActiviteArchive', [
             'orgUnit' => $orgUnit->only(['id', 'name', 'level_label']),

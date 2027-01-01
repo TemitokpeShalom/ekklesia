@@ -38,6 +38,10 @@ class FinanceTransactionsController extends Controller
         $standard = AccountingStandardResolver::forOrgUnit($orgUnit);
         $canManage = $request->user()->can('manageFinances', $orgUnit);
 
+        // Solde d'ouverture : tout ce qui precede le mois affiche.
+        $before = $orgUnit->financialTransactions()->where('transaction_date', '<', $month.'-01')->get();
+        $opening = $before->where('nature', 'encaissement')->sum('amount') - $before->where('nature', 'decaissement')->sum('amount');
+
         return Inertia::render('Finances/Index', [
             'orgUnit' => $orgUnit,
             'transactions' => $transactions,
@@ -46,6 +50,8 @@ class FinanceTransactionsController extends Controller
                 'encaissements' => $totalEncaissements,
                 'decaissements' => $totalDecaissements,
                 'solde' => $totalEncaissements - $totalDecaissements,
+                'ouverture' => (float) $opening,
+                'cloture' => (float) $opening + $totalEncaissements - $totalDecaissements,
             ],
             'currency' => AccountingStandardResolver::currencyFor($orgUnit),
             'accountingStandardLabel' => $standard['label'] ?? null,
@@ -164,7 +170,15 @@ class FinanceTransactionsController extends Controller
             'transaction_date' => ['required', 'date'],
             'counterparty' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'pour' => ['nullable', Rule::in(['pasteur', 'personnel'])],
         ]);
+
+        // Salaires et indemnites : pour le pasteur ou pour le personnel non
+        // ministeriel (le canevas du rapport les distingue).
+        $pour = $data['pour'] ?? null;
+        unset($data['pour']);
+        $data['metadata'] = in_array($data['account_code'] ?? '', ['66111', '66311'], true)
+            ? ['pour' => $pour ?: 'pasteur'] : null;
 
         $data['nature'] = in_array($data['type'], self::INCOME_TYPES, true) ? 'encaissement' : 'decaissement';
 

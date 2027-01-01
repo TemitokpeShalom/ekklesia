@@ -110,9 +110,14 @@ const modules = [
         icon: 'M4 4h16v16H4V4zM4 9h16M9 4v16',
     },
     {
-        key: 'cultes', label: 'Cultes et effectifs', desc: 'Présences, thème, versets',
+        key: 'cultes', label: 'Cultes', desc: 'Thème, versets, prédicateur',
         path: 'cultes', group: 'eglise', badge: 'from-sanctuary to-sanctuary-dark',
         icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
+    },
+    {
+        key: 'effectifs', label: 'Effectifs', desc: 'Adultes, enfants, baptisés par culte',
+        path: 'effectifs', group: 'eglise', badge: 'from-sanctuary to-sanctuary-dark',
+        icon: 'M18 18.72a9.09 9.09 0 003.74-.48 3 3 0 00-4.68-2.72M12 12.75a5.99 5.99 0 015.06 2.77m0 0a3 3 0 014.68 2.72 8.99 8.99 0 01-3.74.48M12 12.75a5.99 5.99 0 00-5.06 2.77m0 0a3 3 0 00-4.68 2.72 8.99 8.99 0 003.74.48m5.99-3.2A5.97 5.97 0 006 18.72M15 6.75a3 3 0 11-6 0 3 3 0 016 0z',
     },
     {
         key: 'sacrements', label: 'Sacrements', desc: 'Baptêmes et mariages, par membre',
@@ -161,8 +166,8 @@ const modules = [
         icon2: 'M11.5 14.5L21 4',
     },
     {
-        key: 'rapport', label: "Rapport d'activités", desc: 'Vie de l\'église, chaque mois',
-        path: 'rapport-activites', group: 'eglise', badge: 'from-sanctuary to-sanctuary-dark',
+        key: 'rapports', label: 'Rapports', desc: 'Rapport mensuel, financier, caisse, activités',
+        path: 'rapports', group: 'gestion', badge: 'from-gold to-gold-dark',
         icon: 'M4 20V10m6 10V4m6 16v-7',
     },
     {
@@ -268,6 +273,10 @@ const moduleGroups = computed(() =>
                                 class="block px-4 py-2 hover:bg-graphite/5">
                                 <p class="text-sm font-medium text-graphite">Créer une entité rattachée</p>
                                 <p class="text-xs text-graphite/60">Directement à ce nœud, sans code</p>
+                            </a>
+                            <a v-if="orgUnit.level_rank > 0" :href="`/org-units/${orgUnit.id}/informations-eglise`" class="block px-4 py-2 hover:bg-graphite/5" @click="governanceMenuOpen = false">
+                                <p class="text-sm font-medium text-graphite">Informations de l'église</p>
+                                <p class="text-xs text-graphite/60">Département, ville, coordonnées (en-tête des rapports)</p>
                             </a>
                             <template v-if="orgUnit.level_rank === 0">
                                 <a :href="`/org-units/${orgUnit.id}/informations-ministere`" class="block px-4 py-2 hover:bg-graphite/5" @click="governanceMenuOpen = false">

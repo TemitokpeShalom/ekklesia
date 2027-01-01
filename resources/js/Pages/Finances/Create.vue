@@ -24,6 +24,7 @@ const props = defineProps({
 
 const form = useForm({
     type: 'dime',
+    pour: 'pasteur',
     account_code: '',
     amount: '',
     payment_method: '',
@@ -122,6 +123,13 @@ function submit() {
                                 </option>
                             </select>
                             <p v-if="form.errors.account_code" class="mt-1 text-sm text-rose-600">{{ form.errors.account_code }}</p>
+                        </div>
+                        <div v-if="form.type === 'depense' && ['66111', '66311'].includes(form.account_code)">
+                            <label class="mb-1 block text-sm font-medium text-graphite/87">Pour qui ?</label>
+                            <select v-model="form.pour" class="w-full bg-graphite/5 border border-graphite/15 text-graphite rounded-xl px-3.5 py-2.5 text-sm">
+                                <option value="pasteur">Pasteur</option>
+                                <option value="personnel">Personnel</option>
+                            </select>
                         </div>
                         <p v-else class="text-sm text-sanctuary/90">
                             Aucune norme comptable n'est encore configurée pour ce pays : ce mouvement sera enregistré sans compte comptable (nature universelle seule).

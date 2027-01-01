@@ -118,6 +118,55 @@ class OrgUnit extends Model
      * une eglise locale). Isolation par ministry_id (point 04), comme
      * toutes les tables multi-tenant.
      */
+    public function effectifs(): HasMany
+    {
+        return $this->hasMany(Effectif::class);
+    }
+
+    public function monthlyNotes(): HasMany
+    {
+        return $this->hasMany(MonthlyReportNote::class);
+    }
+
+    /**
+     * En-tete officiel de tous les rapports imprimes (identique a Mon
+     * Eglise) : le ministere (nom, logo, adresse, e-mail, telephone), puis
+     * region, district, departement, ville, eglise locale et pasteur local.
+     * Les informations de l'eglise se saisissent une seule fois (page
+     * "Informations de l'eglise") et alimentent tous les rapports.
+     */
+    public function documentHeader(): array
+    {
+        $info = $this->metadata['church'] ?? [];
+        $region = null;
+        $district = null;
+        $node = $this;
+        while ($node) {
+            if ($node->level_rank === self::RANK_REGION && ! $region) {
+                $region = $node->name;
+            }
+            if ($node->level_rank === self::RANK_DISTRICT && ! $district) {
+                $district = $node->name;
+            }
+            $node = $node->parent;
+        }
+
+        return [
+            'ministry' => $this->ministry->letterhead(),
+            'church' => [
+                'name' => $this->name,
+                'city' => $info['city'] ?? null,
+                'department' => $info['department'] ?? null,
+                'address' => $info['address'] ?? null,
+                'phone' => $info['phone'] ?? null,
+                'email' => $info['email'] ?? null,
+                'region' => $region,
+                'district' => $district,
+                'pastor' => $this->pastorName(),
+            ],
+        ];
+    }
+
     public function cultes(): HasMany
     {
         return $this->hasMany(Culte::class);
