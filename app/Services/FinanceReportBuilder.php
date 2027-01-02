@@ -23,6 +23,7 @@ class FinanceReportBuilder
         'offrande' => 'Offrandes',
         'action_de_grace' => 'Action de grâce',
         'don' => 'Dons',
+        'autre_recette' => 'Autres entrées',
         'depense' => 'Dépenses',
     ];
 

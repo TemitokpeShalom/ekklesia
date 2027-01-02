@@ -45,9 +45,15 @@ return [
                 'don' => [
                     ['code' => '70411', 'label' => 'Dons'],
                     ['code' => '70412', 'label' => 'Legs'],
+                ],
+                // Autres sources d'entree (cotisations, collectes, mobilisations,
+                // reliquats...) : rangees sous "Action de grace" dans la fiche simplifiee.
+                'autre_recette' => [
                     ['code' => '70111', 'label' => 'Cotisations'],
                     ['code' => '70611', 'label' => 'Recettes issues des manifestations'],
+                    ['code' => '70612', 'label' => 'Collectes spéciales et mobilisations de fonds'],
                     ['code' => '70700', 'label' => 'Autres revenus'],
+                    ['code' => '70701', 'label' => 'Reliquats et reports de fonds'],
                     ['code' => '71111', 'label' => 'Subventions'],
                 ],
             ],

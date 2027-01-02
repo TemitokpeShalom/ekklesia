@@ -73,7 +73,8 @@ class ReportModel
         ['70111', 'Cotisations'], ['70411', 'Dons'], ['70412', 'Legs'], ['70441', 'Dîmes'],
         ['70442', 'Quêtes et Offrandes'], ['70443', 'Action de grâce'], ['70444', 'Offrandes évangélisation'],
         ['70445', 'offrandes spéciales'], ['70446', 'Quêtes impérées'],
-        ['70611', 'Recettes issues des manifestations'], ['70700', 'Autre revenus'], ['71111', 'Subventions'],
+        ['70611', 'Recettes issues des manifestations'], ['70612', 'Collectes spéciales et mobilisations de fonds'],
+        ['70700', 'Autre revenus'], ['70701', 'Reliquats et reports de fonds'], ['71111', 'Subventions'],
     ];
 
     private const MODE_COMPTE = [
@@ -255,24 +256,24 @@ class ReportModel
     public static function journalCaisse(Collection $ops, string $mois): array
     {
         $annee = substr($mois, 0, 4);
-        $ouverture = (float) $ops->filter(fn ($t) => $t['mois'] < $mois && self::estCaisse($t))->sum(fn ($t) => self::signe($t));
+        $ouverture = (float) $ops->filter(fn ($t) => $t['mois'] < $mois)->sum(fn ($t) => self::signe($t));
 
         $datesRecettes = $ops->filter(fn ($t) => ! $t['depense'] && str_starts_with($t['date'], $annee))
             ->pluck('date')->unique()->sort()->values();
         $numRE = $datesRecettes->flip()->map(fn ($i) => $i + 1);
 
         $lignes = [];
-        $datesMois = $ops->filter(fn ($t) => ! $t['depense'] && $t['mois'] === $mois && self::estCaisse($t))
+        $datesMois = $ops->filter(fn ($t) => ! $t['depense'] && $t['mois'] === $mois)
             ->pluck('date')->unique()->sort()->values();
         foreach ($datesMois as $d) {
-            $o = $ops->filter(fn ($t) => ! $t['depense'] && $t['date'] === $d && self::estCaisse($t));
+            $o = $ops->filter(fn ($t) => ! $t['depense'] && $t['date'] === $d);
             $noms = $o->pluck('libelle')->map(fn ($x) => trim($x))->filter()->unique()->values();
             $libelle = $noms->map(fn ($x, $i) => $i ? mb_strtolower(mb_substr($x, 0, 1)).mb_substr($x, 1) : $x)->implode(' et ');
             $lignes[] = ['date' => $d, 'piece' => 'RE N° '.$numRE[$d], 'libelle' => $libelle ?: 'Recettes',
                 'recette' => self::somme($o), 'depense' => 0.0,
                 'code' => $o->pluck('code')->filter()->unique()->implode(', '), 'tri' => 0];
         }
-        foreach (collect(self::fichesDepense($ops, $annee))->filter(fn ($f) => $f['mois'] === $mois && $f['caisse']) as $f) {
+        foreach (collect(self::fichesDepense($ops, $annee))->filter(fn ($f) => $f['mois'] === $mois) as $f) {
             $lignes[] = ['date' => $f['date'], 'piece' => 'FD N° '.$f['numero'], 'libelle' => $f['objet'],
                 'recette' => 0.0, 'depense' => $f['total'],
                 'code' => collect($f['lignes'])->pluck('code')->filter()->unique()->implode(', '), 'tri' => 1];
@@ -330,7 +331,7 @@ class ReportModel
                 $l['depenses'] += $t['montant'];
             } elseif ($t['type'] === 'dime') {
                 $l['dimes'] += $t['montant'];
-            } elseif ($t['type'] === 'action_de_grace') {
+            } elseif (in_array($t['type'], ['action_de_grace', 'autre_recette'], true)) {
                 $l['ag'] += $t['montant'];
             } else {
                 $l['offrandes'] += $t['montant'];

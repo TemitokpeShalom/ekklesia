@@ -13,7 +13,7 @@ use Inertia\Response;
 
 class FinanceTransactionsController extends Controller
 {
-    private const INCOME_TYPES = ['dime', 'offrande', 'action_de_grace', 'don'];
+    private const INCOME_TYPES = ['dime', 'offrande', 'action_de_grace', 'don', 'autre_recette'];
 
     /**
      * Point 08 (mobile money) : simple mode de reglement declaratif, saisi
@@ -162,7 +162,7 @@ class FinanceTransactionsController extends Controller
         $standard = AccountingStandardResolver::forOrgUnit($orgUnit);
 
         $data = $request->validate([
-            'type' => ['required', 'string', Rule::in(['dime', 'offrande', 'action_de_grace', 'don', 'depense'])],
+            'type' => ['required', 'string', Rule::in(['dime', 'offrande', 'action_de_grace', 'don', 'autre_recette', 'depense'])],
             'account_code' => [$standard ? 'required' : 'nullable', 'string', 'max:20'],
             'amount' => ['required', 'numeric', 'min:0.01'],
             'currency' => ['nullable', 'string', 'max:8'],
@@ -183,7 +183,7 @@ class FinanceTransactionsController extends Controller
         $data['nature'] = in_array($data['type'], self::INCOME_TYPES, true) ? 'encaissement' : 'decaissement';
 
         if ($standard) {
-            $matched = collect($this->flatAccounts($standard))->firstWhere('code', $data['account_code']);
+            $matched = collect($this->flatAccounts($standard))->firstWhere('code', $data['account_code'] ?? null);
             abort_unless($matched, 422, 'Compte comptable inconnu.');
             $data['account_label'] = $matched['label'];
         } else {
@@ -191,7 +191,7 @@ class FinanceTransactionsController extends Controller
             $data['account_label'] = null;
         }
 
-        $data['currency'] = $data['currency'] ?: AccountingStandardResolver::currencyFor($orgUnit);
+        $data['currency'] = ($data['currency'] ?? null) ?: AccountingStandardResolver::currencyFor($orgUnit);
 
         return $data;
     }

@@ -44,6 +44,7 @@ function typeLabel(type) {
         offrande: 'Offrande',
         action_de_grace: 'Action de grâce',
         don: 'Don',
+        autre_recette: 'Autre entrée',
         depense: 'Dépense',
     }[type] ?? type
 }
@@ -104,6 +105,7 @@ function changeMonth(event) {
                     <option value="offrande">Offrandes</option>
                     <option value="action_de_grace">Actions de grâce</option>
                     <option value="don">Dons</option>
+                    <option value="autre_recette">Autres entrées</option>
                     <option value="depense">Dépenses</option>
                 </select>
                 <Link :href="`/org-units/${orgUnit.id}/rapports`" class="ml-auto text-sm font-medium text-azure hover:underline">Rapports ›</Link>

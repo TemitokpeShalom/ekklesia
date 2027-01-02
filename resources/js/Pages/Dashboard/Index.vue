@@ -171,6 +171,11 @@ const modules = [
         icon: 'M4 20V10m6 10V4m6 16v-7',
     },
     {
+        key: 'organigramme', label: 'Organigramme', desc: 'La structure du ministère, de la tête aux cellules',
+        path: 'organigramme', group: 'gestion', badge: 'from-azure to-azure-dark',
+        icon: 'M12 3v4m0 0H6v4m6-4h6v4M6 11v2m12-2v2M4 13h4v4H4zm12 0h4v4h-4zM10 17h4v4h-4z',
+    },
+    {
         key: 'signalements', label: 'Canal de signalement', desc: 'Remonter une préoccupation',
         path: 'signalements', group: 'documents', badge: 'from-graphite-soft to-graphite',
         icon: 'M12 9v3.75m0 3.75h.007v.008H12v-.008zM21 12a9 9 0 11-18 0 9 9 0 0118 0z',

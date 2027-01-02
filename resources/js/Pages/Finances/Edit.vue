@@ -32,6 +32,7 @@ const typeOptions = [
     { value: 'offrande', label: 'Offrande' },
     { value: 'action_de_grace', label: 'Action de grâce' },
     { value: 'don', label: 'Don' },
+    { value: 'autre_recette', label: 'Autres entrées (cotisation, collecte, reliquat…)' },
     { value: 'depense', label: 'Dépense' },
 ]
 

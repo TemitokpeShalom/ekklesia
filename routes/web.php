@@ -12,6 +12,7 @@ use App\Http\Controllers\BibliothequeController;
 use App\Http\Controllers\ChurchInfoController;
 use App\Http\Controllers\CultesController;
 use App\Http\Controllers\EffectifsController;
+use App\Http\Controllers\OrganigrammeController;
 use App\Http\Controllers\RapportsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiscipleshipController;
@@ -225,6 +226,8 @@ Route::middleware(['auth', 'tenant.context'])->group(function () {
     Route::post('/org-units/{orgUnit}/effectifs', [EffectifsController::class, 'store'])->name('effectifs.store');
     Route::put('/org-units/{orgUnit}/effectifs/{effectif}', [EffectifsController::class, 'update'])->name('effectifs.update');
     Route::delete('/org-units/{orgUnit}/effectifs/{effectif}', [EffectifsController::class, 'destroy'])->name('effectifs.destroy');
+
+    Route::get('/org-units/{orgUnit}/organigramme', [OrganigrammeController::class, 'index'])->name('organigramme.index');
 
     // Module Rapports : tous les rapports du mois au meme endroit.
     Route::get('/org-units/{orgUnit}/rapports', [RapportsController::class, 'index'])->name('rapports.index');
